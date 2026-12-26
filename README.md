@@ -1,39 +1,35 @@
 # The Ink Portfolio
 
-Aayush Arya’s one-page portfolio, written by a fountain pen that keeps writing as you scroll. The project is in progress.
+Aayush Arya's one-page portfolio, written by a fountain pen that keeps writing as you scroll and rewinds when you scroll back.
 
-Built with Next.js 16 App Router and static export, React 19, TypeScript, GSAP, and Lenis. Playwright is configured for end-to-end tests against the static export.
+Built with Next.js 16 (App Router, static export), React 19, TypeScript, GSAP, Lenis and Playwright. The page includes About, Process, Work and Contact sections, an interactive hero doodle area, and an ink bottle that changes the pen’s ink colour.
 
-The portfolio includes sections about Aayush, his process, selected projects, and contact links. Its hero features a handwritten “portfolio” wordmark drawn with an italic nib, an interactive doodle canvas, and an ink bottle that changes the ink color.
-
-## Getting started
-
-Install dependencies and start the development server:
+## Run
 
 ```bash
 npm install
-npm run dev
+npm run dev        # http://localhost:3000
+npm run build      # static site in out/
+npm run preview    # serves out/ on http://localhost:4173
+npm run lint && npm run typecheck
+npm run test:e2e   # needs a build first, and Chrome installed
 ```
 
-## Build and preview
+The build downloads Caveat and Instrument Serif from Google Fonts. Satoshi loads from Fontshare in the browser.
 
-Build the static site into `out/`, then serve it locally on port `4173`:
+## Edit the content
 
-```bash
-npm run build
-npm run preview
-```
+All text, links and projects are in `data/portfolio.ts`. To swap a project, put a 960 × 600 image in `public/work/` and edit its entry in `WORK`. Setting `demo: true` adds a small DEMO tag.
 
-## Checks
+## Structure
 
-```bash
-npm run lint
-npm run typecheck
-```
+- `app/`: layout, page, global styles and icon
+- `components/sections/`: the server-rendered portfolio sections
+- `components/ui/`: the pen, bottle and seal drawings, and `Write`, which splits text into characters for the pen
+- `components/InkPen.tsx`: client entry point for the ink layer and pen
+- `components/LenisProvider.tsx`: smooth scrolling on GSAP’s ticker
+- `lib/ink/engine.ts`: ink colour, pen, intro, dipping, doodles and frame loop
+- `lib/ink/route.ts`: measures the page and plans what the pen draws on scroll
+- `lib/ink/word.ts`: the handwritten “portfolio” wordmark
 
-End-to-end tests use the static export. Build first, then run:
-
-```bash
-npm run build
-npm run test:e2e
-```
+To use a photo pen, replace `FountainPen` and update `PEN` in `lib/ink/engine.ts`. Visitors with reduced motion get the finished page without the animated pen.
