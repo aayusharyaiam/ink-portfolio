@@ -60,6 +60,7 @@ export const STEPS: Step[] = [
 ];
 
 export const WORK: Project[] = [
+  { id: "technika-27", name: "Technika '27", link: "https://technika.bitmesra.ac.in/", line: "BIT Patna's festival, 15–17 January 2027, with a scroll-driven castle and 3D common rooms.", image: "/work/technika-27.webp" },
   { id: "ivdc-27", name: "IVDC '27", link: "https://ivdc-27.vercel.app/", line: "A conference platform for BIT Mesra's research tracks, speakers and submissions.", image: "/work/ivdc-27.webp" },
   { id: "elyssia", name: "Elyssia 3.0", link: "https://www.elyssia.in/", line: "A cinematic festival site for AIIMS Kalyani.", image: "/work/elyssia.webp" },
   { id: "eventrr", name: "Eventrr", link: "https://projectx-portfolio.vercel.app/", line: "Studio site for our festival work and college ticketing platform.", image: "/work/eventrr.webp" },
