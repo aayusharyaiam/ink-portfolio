@@ -1,6 +1,6 @@
 # The Ink Portfolio
 
-Aayush Arya's one-page portfolio, written by a fountain pen that keeps writing as you scroll and rewinds when you scroll back.
+Aayush Arya’s one-page portfolio, written by a fountain pen that keeps writing as you scroll and rewinds when you scroll back.
 
 Built with Next.js 16 (App Router, static export), React 19, TypeScript, GSAP, Lenis and Playwright. The page includes About, Process, Work and Contact sections, an interactive hero doodle area, and an ink bottle that changes the pen’s ink colour.
 
@@ -21,15 +21,23 @@ The build downloads Caveat and Instrument Serif from Google Fonts. Satoshi loads
 
 All text, links and projects are in `data/portfolio.ts`. To swap a project, put a 960 × 600 WebP image in `public/work/` and edit its entry in `WORK`. Setting `demo: true` adds a small DEMO tag.
 
+## Site metadata and icons
+
+The site defines its title, description, canonical URL, social metadata, and structured data in `app/layout.tsx`, `lib/site.ts`, and `components/JsonLd.tsx`. Set `NEXT_PUBLIC_SITE_URL` to use a custom domain; it is also used for the generated sitemap and robots file.
+
+Static manifest, sitemap, and robots metadata come from `app/manifest.ts`, `app/sitemap.ts`, and `app/robots.ts`. Icons include the app icon, favicon, and install icons in `app/` and `public/`. The Open Graph image is in `app/opengraph-image.jpg`.
+
 ## Structure
 
-- `app/`: layout, page, global styles and icon
+- `app/`: layout, page, global styles, icons, manifest, sitemap, robots, and Open Graph image
 - `components/sections/`: the server-rendered portfolio sections
 - `components/ui/`: the pen, bottle and seal drawings, and `Write`, which splits text into characters for the pen
 - `components/InkPen.tsx`: client entry point for the ink layer and pen
+- `components/JsonLd.tsx`: structured data for the profile and selected work
 - `components/LenisProvider.tsx`: smooth scrolling on GSAP’s ticker
 - `lib/ink/engine.ts`: ink colour, pen, intro, dipping, doodles and frame loop
 - `lib/ink/route.ts`: measures the page and plans what the pen draws on scroll
 - `lib/ink/word.ts`: the handwritten “portfolio” wordmark
+- `lib/site.ts`: shared site name, description, and public URL
 
 To use a photo pen, replace `FountainPen` and update `PEN` in `lib/ink/engine.ts`. Visitors with reduced motion get the finished page without the animated pen.
