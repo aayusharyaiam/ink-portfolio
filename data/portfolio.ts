@@ -52,15 +52,15 @@ export const STEPS: Step[] = [
 ];
 
 export const WORK: Project[] = [
-  { id: "ivdc-27", name: "IVDC '27", link: "https://ivdc-27.vercel.app/", line: "A conference platform for BIT Mesra's research tracks, speakers and submissions.", image: "/work/ivdc-27.jpg" },
-  { id: "elyssia", name: "Elyssia 3.0", link: "https://www.elyssia.in/", line: "A cinematic festival site for AIIMS Kalyani.", image: "/work/elyssia.jpg" },
-  { id: "eventrr", name: "Eventrr", link: "https://projectx-portfolio.vercel.app/", line: "Studio site for our festival work and college ticketing platform.", image: "/work/eventrr.jpg" },
-  { id: "nudgepet", name: "Nudgepet", link: "https://aayusharyaiam.github.io/Nudgepet/", line: "An open-source desktop pet that tells you when your AI agent is waiting.", image: "/work/nudgepet.jpg" },
-  { id: "technika-26", name: "Technika '26", link: "https://technikna-2-k25.vercel.app/", line: "The official site for BIT Mesra's annual tech fest.", image: "/work/technika-26.jpg" },
-  { id: "prakrida-26", name: "Prakrida '26", link: "https://prakrida.in/", line: "The official site for BIT Mesra's sports festival.", image: "/work/prakrida-26.jpg" },
-  { id: "ieee-bitp", name: "IEEE BITP", link: "https://www.ieeebitp.in/", line: "Home of the IEEE student branch at BIT Patna.", image: "/work/ieee-bitp.jpg" },
-  { id: "impact-25", name: "IMPACT", link: "https://impact.bitmesra.ac.in/", line: "A web portal for an international conference at BIT Mesra.", image: "/work/impact-25.jpg" },
-  { id: "safetourist", name: "SafeTourist", link: "https://commit-chaos-frontend.vercel.app/", line: "A tourist safety system. Second place in a 24-hour hackathon.", image: "/work/safetourist.jpg" },
+  { id: "ivdc-27", name: "IVDC '27", link: "https://ivdc-27.vercel.app/", line: "A conference platform for BIT Mesra's research tracks, speakers and submissions.", image: "/work/ivdc-27.webp" },
+  { id: "elyssia", name: "Elyssia 3.0", link: "https://www.elyssia.in/", line: "A cinematic festival site for AIIMS Kalyani.", image: "/work/elyssia.webp" },
+  { id: "eventrr", name: "Eventrr", link: "https://projectx-portfolio.vercel.app/", line: "Studio site for our festival work and college ticketing platform.", image: "/work/eventrr.webp" },
+  { id: "nudgepet", name: "Nudgepet", link: "https://aayusharyaiam.github.io/Nudgepet/", line: "An open-source desktop pet that tells you when your AI agent is waiting.", image: "/work/nudgepet.webp" },
+  { id: "technika-26", name: "Technika '26", link: "https://technikna-2-k25.vercel.app/", line: "The official site for BIT Mesra's annual tech fest.", image: "/work/technika-26.webp" },
+  { id: "prakrida-26", name: "Prakrida '26", link: "https://prakrida.in/", line: "The official site for BIT Mesra's sports festival.", image: "/work/prakrida-26.webp" },
+  { id: "ieee-bitp", name: "IEEE BITP", link: "https://www.ieeebitp.in/", line: "Home of the IEEE student branch at BIT Patna.", image: "/work/ieee-bitp.webp" },
+  { id: "impact-25", name: "IMPACT", link: "https://impact.bitmesra.ac.in/", line: "A web portal for an international conference at BIT Mesra.", image: "/work/impact-25.webp" },
+  { id: "safetourist", name: "SafeTourist", link: "https://commit-chaos-frontend.vercel.app/", line: "A tourist safety system. Second place in a 24-hour hackathon.", image: "/work/safetourist.webp" },
 ];
 
 export const INKS = [

@@ -19,7 +19,7 @@ The build downloads Caveat and Instrument Serif from Google Fonts. Satoshi loads
 
 ## Edit the content
 
-All text, links and projects are in `data/portfolio.ts`. To swap a project, put a 960 × 600 image in `public/work/` and edit its entry in `WORK`. Setting `demo: true` adds a small DEMO tag.
+All text, links and projects are in `data/portfolio.ts`. To swap a project, put a 960 × 600 WebP image in `public/work/` and edit its entry in `WORK`. Setting `demo: true` adds a small DEMO tag.
 
 ## Structure
 

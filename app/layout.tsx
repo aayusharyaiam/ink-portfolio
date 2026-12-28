@@ -19,8 +19,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         {/* Hides unwritten text before first paint. Without JavaScript the class is missing and everything shows. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
-        {/* Satoshi is a Fontshare font, so next/font/google can't serve it. */}
-        <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" precedence="default" />
+        {/* Body text. The font files are declared in globals.css. */}
+        <link rel="preload" as="font" type="font/woff2" crossOrigin="anonymous" href="https://cdn.fontshare.com/wf/TTX2Z3BF3P6Y5BQT3IV2VNOK6FL22KUT/7QYRJOI3JIMYHGY6CH7SOIFRQLZOLNJ6/KFIAZD4RUMEZIYV6FQ3T3GP5PDBDB6JY.woff2" />
       </head>
       <body><LenisProvider>{children}</LenisProvider></body>
     </html>
