@@ -2,7 +2,7 @@
 
 Aayush Arya’s one-page portfolio, written by a fountain pen that keeps writing as you scroll and rewinds when you scroll back.
 
-Built with Next.js 16 (App Router, static export), React 19, TypeScript, GSAP, Lenis and Playwright. The page includes About, Process, Work and Contact sections, an interactive hero doodle area, and an ink bottle that changes the pen’s ink colour.
+Built with Next.js 16 (App Router, static export), React 19, TypeScript, GSAP, Lenis and Playwright. The page includes About, Process, Work and Contact sections, an interactive hero doodle area, and an ink bottle that changes the pen’s ink colour. It also has a reading progress bar that follows the current ink colour, a custom not found page, and links to support the portfolio through Ko-fi or Buy Me a Coffee.
 
 ## Run
 
@@ -29,10 +29,11 @@ Static manifest, sitemap, and robots metadata come from `app/manifest.ts`, `app/
 
 ## Structure
 
-- `app/`: layout, page, global styles, icons, manifest, sitemap, robots, and Open Graph image
+- `app/`: layout, page, global styles, icons, manifest, sitemap, robots, not found page, and Open Graph image
 - `components/sections/`: the server-rendered portfolio sections
-- `components/ui/`: the pen, bottle and seal drawings, and `Write`, which splits text into characters for the pen
+- `components/ui/`: the pen, bottle and seal drawings, support icons, and `Write`, which splits text into characters for the pen
 - `components/InkPen.tsx`: client entry point for the ink layer and pen
+- `components/ScrollProgress.tsx`: reading progress bar that uses the current ink colour
 - `components/JsonLd.tsx`: structured data for the profile and selected work
 - `components/LenisProvider.tsx`: smooth scrolling on GSAP’s ticker
 - `lib/ink/engine.ts`: ink colour, pen, intro, dipping, doodles and frame loop

@@ -1,4 +1,5 @@
-import { HEADINGS, LINKS, ME } from "@/data/portfolio";
+import { HEADINGS, LINKS, ME, SUPPORT } from "@/data/portfolio";
+import { CoffeeIcon, KofiIcon } from "../ui/SupportIcons";
 import { WaxSeal } from "../ui/WaxSeal";
 import { Write } from "../ui/Write";
 
@@ -16,6 +17,14 @@ export function Contact() {
       <p className="socials fade">
         {LINKS.map((l) => <a key={l.label} href={l.href} {...(l.href.startsWith("http") && { target: "_blank", rel: "noopener" })}>{l.label}</a>)}
       </p>
+      <div className="support fade">
+        <p>{SUPPORT.note}</p>
+        <div>
+          {SUPPORT.links.map((l) => (
+            <a key={l.id} className="btn ghost" href={l.href} target="_blank" rel="noopener">{l.id === "kofi" ? <KofiIcon /> : <CoffeeIcon />}{l.label}</a>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

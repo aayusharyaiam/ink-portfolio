@@ -88,3 +88,29 @@ test.describe("reduced motion", () => {
     await expect(page.locator("#pen")).toBeHidden();
   });
 });
+
+test("the progress bar follows the scroll in the current ink", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("ink", "2"));
+  await page.goto("/"); await ready(page);
+  const bar = page.locator(".progress div");
+  const filled = () => bar.evaluate((e) => e.getBoundingClientRect().width / innerWidth);
+  expect(await filled()).toBeLessThan(0.01);
+  await jump(page, 1e6);
+  await expect.poll(filled).toBeGreaterThan(0.99);
+  await expect(bar).toHaveCSS("background-color", "rgb(255, 90, 54)");
+  expect(await page.evaluate(() => +getComputedStyle(document.querySelector(".progress")!).zIndex > +getComputedStyle(document.querySelector("nav")!).zIndex)).toBe(true);
+});
+
+test("search and sharing files are in place", async ({ page, request }) => {
+  await page.goto("/");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /^https:/);
+  const data = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
+  expect(data["@graph"].map((n: { "@type": string }) => n["@type"])).toEqual(["ProfilePage", "Person", "ItemList"]);
+  const paths = ["/robots.txt", "/sitemap.xml", "/manifest.webmanifest", "/favicon.ico", "/icon-192.png", "/icon-512.png", "/icon-maskable-512.png"];
+  for (const sel of ['meta[property="og:image"]', 'link[rel="apple-touch-icon"]']) {
+    const el = page.locator(sel), url = (await el.getAttribute(sel.startsWith("meta") ? "content" : "href"))!;
+    paths.push(new URL(url, "http://localhost").pathname);
+  }
+  for (const p of paths) expect((await request.get(p)).status(), p).toBe(200);
+  for (const host of ["ko-fi.com", "buymeacoffee.com"]) await expect(page.locator(`.support a[href*="${host}"]`)).toHaveCount(1);
+});

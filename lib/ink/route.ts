@@ -152,7 +152,7 @@ export function buildRoute(svg: SVGSVGElement, start: Pt, W: number, H: number):
     const right = Math.max(...$$(".card").map((e) => docRect(e).r));
     const way = lane(right + (phone ? 8 : 16), W - 9, pen.y + 70, topOf("contact") - 6, right + 66), x = way[way.length - 1].x;
     enter("contact", (l) => lerp(l, x, 0.5), way);
-    write("contact", fades("#contact .kicker, #mail, .socials"));
+    write("contact", fades("#contact .kicker, #mail, .socials, .support"));
     const b = docRect($("#mail")), tip = P(b.cx + b.w * 0.16, b.t - 32), sx = Math.min(pen.x + (phone ? 34 : 74), W - 14), tail = P(tip.x + (phone ? 30 : 52), tip.y - 24);
     ink(toPath([P(pen.x + 8, pen.y), P(sx, pen.y + 26), P(lerp(sx, tail.x, 0.6), lerp(pen.y + 26, tail.y, 0.75)), tail, tip]));
     const a = Math.atan2(tip.y - tail.y, tip.x - tail.x) + 0.25, wing = (g: number) => `${f1(tip.x - 15 * Math.cos(a + g))} ${f1(tip.y - 15 * Math.sin(a + g))}`;

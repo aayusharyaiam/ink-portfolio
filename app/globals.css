@@ -42,6 +42,10 @@ nav.stuck{background:rgba(246,242,233,.78);-webkit-backdrop-filter:blur(12px);ba
 .btn.ghost:hover{border-color:var(--ink);color:var(--ink)}
 nav .btn{padding:10px 20px;font-size:15px}
 
+/* reading progress, above the nav */
+.progress{position:fixed;inset:0 0 auto;z-index:61;height:4px;background:rgba(22,22,26,.07);pointer-events:none}
+.progress div{height:100%;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:background-color .4s;will-change:transform}
+
 /* hero */
 #hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:84px 24px 92px}
 #doodle{position:absolute;inset:0;width:100%;height:100%;z-index:0}
@@ -111,6 +115,13 @@ h2.write{font-size:clamp(46px,6.2vw,86px);max-width:12.5em}
 .socials{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 34px;margin-top:74px;font:600 27px/1.2 var(--hand);color:var(--ink)}
 .socials a{border-bottom:2px solid transparent;transition:border-color .2s;overflow-wrap:anywhere}
 .socials a:hover{border-color:currentColor}
+.support{margin-top:66px}
+.support p{font:600 25px/1.2 var(--hand);color:var(--muted);margin-bottom:16px}
+.support div{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.support .btn{padding:11px 22px 11px 18px;font-size:15px}
+.lost{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:40px 28px}
+.lost h1{font-size:clamp(44px,7vw,84px);--ink:#1b2560}
+.lost p{color:var(--muted)}
 footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:26px 32px;font-size:14px;color:var(--muted);border-top:1px solid rgba(22,22,26,.1)}
 footer a:hover{color:var(--ink)}
 
@@ -136,7 +147,9 @@ footer a:hover{color:var(--ink)}
   .cta{margin-top:112px;display:flex;flex-direction:column;align-items:center}
   .cta .btn{padding:19px 30px;font-size:19px}
   .sign{position:static;translate:none;margin-top:48px}
-  .socials{flex-direction:column;margin-top:48px;gap:12px}
+  .socials{margin-top:44px;gap:10px 30px}
+  #contact{padding-bottom:64px}
+  .support{margin-top:44px}
   footer{padding:22px 28px}
 }
 /* used for one synchronous layout read while the ink route is planned */

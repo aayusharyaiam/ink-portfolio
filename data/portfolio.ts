@@ -33,6 +33,14 @@ export const LINKS = [
   { label: "LinkedIn", href: "https://linkedin.com/in/aayusharyaiam" },
 ];
 
+export const SUPPORT = {
+  note: "enjoyed this? keep the ink flowing",
+  links: [
+    { id: "kofi", label: "Ko-fi", href: "https://ko-fi.com/M7W22C5JNI" },
+    { id: "coffee", label: "Buy me a coffee", href: "https://buymeacoffee.com/aayusharyaiam" },
+  ],
+} as const;
+
 /** Headings the pen writes. */
 export const HEADINGS = {
   hi: `hi, i'm ${ME.name}`,

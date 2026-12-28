@@ -1,5 +1,6 @@
 import { InkPen } from "@/components/InkPen";
 import { Nav } from "@/components/Nav";
+import { ScrollProgress } from "@/components/ScrollProgress";
 import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
 import { Hero } from "@/components/sections/Hero";
@@ -11,6 +12,7 @@ export default function Home() {
   return (
     <>
       <div id="grain" aria-hidden="true" />
+      <ScrollProgress />
       <Nav />
       <main><Hero /><About /><Process /><Work /><Contact /></main>
       <footer>

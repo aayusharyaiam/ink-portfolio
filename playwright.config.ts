@@ -7,5 +7,5 @@ export default defineConfig({
   workers: 4,
   timeout: 45_000,
   use: { baseURL: "http://localhost:4173", channel: "chrome", viewport: { width: 1440, height: 900 } },
-  webServer: { command: "python3 -m http.server 4173 --directory out", port: 4173 },
+  webServer: { command: "python3 -m http.server 4173 --directory out", port: 4173, stderr: "ignore" },
 });
