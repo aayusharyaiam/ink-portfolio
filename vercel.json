@@ -4,7 +4,12 @@
   "redirects": [
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "aayush-ink-portfolio.vercel.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "aayush-ink-portfolio.vercel.app"
+        }
+      ],
       "destination": "https://aayusharya.tech/:path*",
       "permanent": true
     }
@@ -12,15 +17,7 @@
   "headers": [
     {
       "source": "/(.*)",
-      "redirects": [
-    {
-      "source": "/:path*",
-      "has": [{ "type": "host", "value": "aayush-ink-portfolio.vercel.app" }],
-      "destination": "https://aayusharya.tech/:path*",
-      "permanent": true
-    }
-  ],
-  "headers": [
+      "headers": [
         { "key": "X-Content-Type-Options", "value": "nosniff" },
         { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
