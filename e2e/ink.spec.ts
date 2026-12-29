@@ -26,6 +26,7 @@ for (const [name, width, height] of [["desktop", 1440, 900], ["tablet", 1024, 76
       }
       await expect.poll(() => page.evaluate(() => window.__ink!.pieces.every((o) => o.p === 1))).toBe(true);
       await expect(page.locator(".card.on")).toHaveCount(10);
+      await expect(page.locator(".job.on")).toHaveCount(5);
       await expect(page.locator(".seal.on")).toHaveCount(1);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       await jump(page, 0);
@@ -74,10 +75,25 @@ test("doodles, dips and keeps old ink", async ({ page }) => {
   })).toBe(true);
 });
 
+test("replans the route when the page grows after loading", async ({ page }) => {
+  await page.goto("/"); await ready(page); await jump(page, 5); await page.waitForTimeout(400);
+  await page.evaluate(() => { document.querySelector<HTMLElement>(".about-body")!.style.paddingBottom = "80px"; });
+  await expect.poll(() => page.evaluate(() => {
+    const word = window.__ink!.pieces.filter((o) => o.kind === "write").at(-1)!, r = document.querySelector("[data-write=contact] .ch")!.getBoundingClientRect();
+    return Math.abs(word.start.y - (r.top + scrollY + r.height / 2));
+  })).toBeLessThan(12);
+});
+
 test("nav links scroll to their section", async ({ page }) => {
   await page.goto("/"); await introDone(page); await page.waitForTimeout(500);
   await page.locator(".links a", { hasText: "Work" }).click();
   await expect.poll(() => page.evaluate(() => Math.abs(document.querySelector("#work")!.getBoundingClientRect().top)), { timeout: 8000 }).toBeLessThan(3);
+});
+
+test("the resume opens as a PDF", async ({ page, request }) => {
+  await page.goto("/");
+  const res = await request.get((await page.locator("#experience a", { hasText: "resume" }).getAttribute("href"))!);
+  expect([res.status(), res.headers()["content-type"]]).toEqual([200, "application/pdf"]);
 });
 
 test.describe("reduced motion", () => {

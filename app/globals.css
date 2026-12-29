@@ -103,6 +103,19 @@ h2.write{font-size:clamp(46px,6.2vw,86px);max-width:12.5em}
 .card h3{font:700 31px/1.05 var(--hand);color:var(--c,var(--ink));margin-top:16px}
 .card p{color:var(--muted);font-size:15px;line-height:1.5;margin-top:4px}
 
+.path{list-style:none;padding:0;margin-top:116px;display:grid;gap:52px;max-width:860px}
+.job{display:grid;grid-template-columns:206px 1fr;gap:4px 28px;padding-left:48px}
+.when{white-space:nowrap;font:600 25px/28px var(--hand);color:var(--muted)}
+.job h3{font-weight:700;font-size:21px;line-height:28px}
+.job .where{font-weight:500;color:var(--text);margin-top:2px}
+.job p:last-child{color:var(--muted);margin-top:6px;max-width:54ch}
+.wins-title{font-size:48px;margin-top:92px}
+.wins{list-style:none;padding:0;margin-top:26px;max-width:720px}
+.wins li{display:grid;grid-template-columns:206px 1fr;gap:0 28px;padding:13px 0;border-bottom:1.5px dashed rgba(22,22,26,.18)}
+.wins strong{font-weight:700}
+.wins span{color:var(--muted)}
+#experience .acts{justify-content:flex-start;margin-top:40px}
+
 #contact{display:flex;flex-direction:column;align-items:center;text-align:center;padding-bottom:130px}
 #contact h2{max-width:10.5em}
 .cta{position:relative;margin-top:128px}
@@ -127,6 +140,7 @@ footer a:hover{color:var(--ink)}
 
 @media (max-width:1099px){
   .cards{grid-template-columns:repeat(2,1fr)}
+  .links{gap:22px}
 }
 @media (max-width:700px){
   :root{--pad:28px;--gap:130px}
@@ -144,6 +158,10 @@ footer a:hover{color:var(--ink)}
   .num{justify-self:start;margin-left:26px}
   .step p{max-width:290px}
   .cards{grid-template-columns:1fr;gap:78px;margin-top:100px}
+  .path{margin-top:104px;gap:44px}
+  .job{grid-template-columns:1fr;padding-left:40px}
+  .wins li{grid-template-columns:1fr}
+  .wins-title{margin-top:76px}
   .cta{margin-top:112px;display:flex;flex-direction:column;align-items:center}
   .cta .btn{padding:19px 30px;font-size:19px}
   .sign{position:static;translate:none;margin-top:48px}

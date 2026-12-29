@@ -95,7 +95,7 @@ export function buildRoute(svg: SVGSVGElement, start: Pt, W: number, H: number):
   }
 
   /** Into a section: loop at `loopX` in the clear strip above it, then down the left side and in from the left. */
-  function enter(id: "about" | "process" | "work" | "contact", loopX: (left: number) => number, before: Pt[]) {
+  function enter(id: "about" | "process" | "work" | "experience" | "contact", loopX: (left: number) => number, before: Pt[]) {
     const top = docRect($(`#${id}`)).t, kick = docRect($(`#${id} .kicker`)).t, plan = planWrite($(`[data-write=${id}]`));
     const l = plan.lines[0].l, y = plan.start.y, m = Math.min(58, l - 8);
     thread([...before, { ...P(loopX(l), lerp(top, kick, 0.61)), loop: R },
@@ -147,9 +147,23 @@ export function buildRoute(svg: SVGSVGElement, start: Pt, W: number, H: number):
       });
     }
   }
-  /* Work to Contact: arrow, ring, heart, seal */
+  /* Work to Experience: one line down the side, a small ring at each job */
   {
     const right = Math.max(...$$(".card").map((e) => docRect(e).r));
+    const way = lane(right + (phone ? 8 : 16), W - 9, pen.y + 70, topOf("experience") - 6, right + 66), x = way[way.length - 1].x;
+    enter("experience", (l) => lerp(l, x, 0.5), way);
+    write("experience", fades("#experience>.kicker"));
+    $$(".job").forEach((el, i) => {
+      const box = docRect(el), px = box.l + 10, y = box.t + 14, from = pen;
+      if (!i) thread([P(from.x + (phone ? 20 : 46), from.y + 44), { ...P(lerp(px, from.x, 0.5), box.t - (phone ? 46 : 58)), loop: phone ? 14 : 20 }, P(px + 26, y - 34), P(px, y - 11)]);
+      else thread([P(px + 7 * wob(), lerp(from.y, y, 0.35)), P(px + 7 * wob(), lerp(from.y, y, 0.7)), P(px, y - 11)]);
+      ink(toPath(ring(px, y, 10, 10, 1)), { on: (p) => el.classList.toggle("on", p >= 0.2) });
+    });
+    write("wins", fades(".wins, #experience .acts"));
+  }
+  /* Experience to Contact: arrow, ring, heart, seal */
+  {
+    const right = Math.max(...$$(".wins, #experience .btn").map((e) => docRect(e).r));
     const way = lane(right + (phone ? 8 : 16), W - 9, pen.y + 70, topOf("contact") - 6, right + 66), x = way[way.length - 1].x;
     enter("contact", (l) => lerp(l, x, 0.5), way);
     write("contact", fades("#contact .kicker, #mail, .socials, .support"));

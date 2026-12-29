@@ -41,7 +41,7 @@ export function startInk(): () => void {
   /* ---------- the route ---------- */
   const word = new HeroWord($<HTMLCanvasElement>("#word"), ink);
   const colors: Record<string, string> = {}; // each piece keeps the ink it was started with
-  let pieces: Piece[] = [], rest = P(0, 0), cur = 0, H = innerHeight, W = root.clientWidth, maxScroll = 0;
+  let pieces: Piece[] = [], rest = P(0, 0), cur = 0, H = innerHeight, W = root.clientWidth, maxScroll = 0, built = 0;
 
   function build() {
     root.classList.add("measure");
@@ -49,7 +49,7 @@ export function startInk(): () => void {
     W = root.clientWidth; H = innerHeight;
     word.resize(); sizeDoodle();
     const height = document.body.offsetHeight;
-    maxScroll = height - H;
+    built = height; maxScroll = height - H;
     svg.setAttribute("width", String(W)); svg.setAttribute("height", String(height)); svg.setAttribute("viewBox", `0 0 ${W} ${height}`);
     svg.replaceChildren(); svg.style.display = "";
     rest = word.end("swoosh");
@@ -157,6 +157,7 @@ export function startInk(): () => void {
     if (!reduced) penEl.style.visibility = "visible";
     [$("nav"), ...$$(".intro")].forEach((e, i) => { if (reduced) e.classList.add("on"); else later(() => e.classList.add("on"), i * 140); });
     hero.classList.add("ready");
+    later(settle, 0);
   }
 
   let dip: { tl: gsap.core.Timeline; y: number; soak: () => void } | null = null;
@@ -261,6 +262,11 @@ export function startInk(): () => void {
     }, 150);
   }, { signal });
 
+  /** A font or image that lands late can move the text. Plan the route again, or the ink ends up beside the words. */
+  function settle() { if (pieces.length && introDone && Math.abs(document.body.offsetHeight - built) > 1) { build(); Object.assign(pos, render().q); } }
+  const grown = new ResizeObserver(settle);
+  grown.observe(document.body);
+
   /* ---------- start once the fonts are in, because the route is measured from the text ---------- */
   sizePen(); stick();
   const fonts = Promise.all([".hi", "#about h2", ".num", ".headline em", ".sub"].map((s) => document.fonts.load(getComputedStyle($(s)).font).catch(() => [])));
@@ -280,7 +286,7 @@ export function startInk(): () => void {
   };
 
   return () => {
-    abort.abort(); gsap.ticker.remove(frame); intro?.kill(); dip?.tl.kill();
+    abort.abort(); grown.disconnect(); gsap.ticker.remove(frame); intro?.kill(); dip?.tl.kill();
     timers.forEach(clearTimeout); svg.replaceChildren(); pieces = [];
     $$("main .on, nav.on").forEach((e) => e.classList.remove("on"));
     hero.classList.remove("ready"); penEl.style.visibility = ""; delete window.__ink;

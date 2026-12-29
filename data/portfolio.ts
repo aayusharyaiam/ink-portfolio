@@ -47,6 +47,8 @@ export const HEADINGS = {
   about: "Part designer, part builder, fully caffeinated.",
   process: "Talk, sketch, build, launch.",
   work: "Things I've made.",
+  experience: "Where I learned to ship.",
+  wins: "And a few podiums.",
   contact: "Let's make something people want to touch.",
 };
 
@@ -71,6 +73,24 @@ export const WORK: Project[] = [
   { id: "impact-25", name: "IMPACT", link: "https://impact.bitmesra.ac.in/", line: "A web portal for an international conference at BIT Mesra.", image: "/work/impact-25.webp" },
   { id: "safetourist", name: "SafeTourist", link: "https://commit-chaos-frontend.vercel.app/", line: "A tourist safety system. Second place in a 24-hour hackathon.", image: "/work/safetourist.webp" },
 ];
+
+export const EXPERIENCE = [
+  { when: "2026 – now", role: "Web Development & Management Head", where: "Technika '27, BIT Mesra, Patna", line: "I lead development and deployment of the festival's website, and the people building it." },
+  { when: "2026 – now", role: "Student leadership", where: "BIT Mesra, Patna", line: "Secretary of the IEEE Student Branch, Technical Secretary of Ignite Club and Vice-President of DIVYA." },
+  { when: "Jun – Jul 2026", role: "Summer Research Intern", where: "Aerospace Engineering, BIT Mesra", line: "Built a digital twin that tracks how a structure vibrates, using two sensors, an ESP32 and a live Python dashboard. Accepted as a talk at ISME 2026, IIT Guwahati." },
+  { when: "Jan – Mar 2026", role: "Web Development Co-Head", where: "Prakrida '26, BIT Mesra, Patna", line: "Team registration, fixtures and live results for the sports festival." },
+  { when: "Oct 2025 – Jan 2026", role: "Web Development Co-Head", where: "Technika '26, BIT Mesra, Patna", line: "Event listings, delegate registration and QR-based dashboards." },
+];
+
+export const WINS = [
+  { place: "1st place", event: "Algo Apex, solo" },
+  { place: "1st runner-up", event: "BIT Mesra Cybersecurity Hackathon, with Sentinel" },
+  { place: "2nd place", event: "DevConquest, with SafeTourist" },
+  { place: "2nd place", event: "Xordium, with VerifyAI" },
+  { place: "National finalist", event: "AtomQuest 1.0 by Atomberg" },
+];
+
+export const LINKS_OUT = { resume: "/Aayush-Arya-Resume.pdf", caseStudies: "https://work.aayusharya.tech" };
 
 export const INKS = [
   { name: "blue-black", hex: "#1b2560" },
