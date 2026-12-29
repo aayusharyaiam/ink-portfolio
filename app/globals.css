@@ -90,7 +90,13 @@ h2.write{font-size:clamp(46px,6.2vw,86px);max-width:12.5em}
 .step p{color:var(--muted);line-height:1.5;margin-top:8px}
 .icon{width:140px;height:120px}
 
-.cards{list-style:none;padding:0;margin-top:112px;display:grid;grid-template-columns:repeat(3,1fr);gap:86px 38px}
+.cards{list-style:none;padding:0;margin-top:112px;display:grid;grid-template-columns:repeat(6,1fr);gap:86px 38px}
+.card{grid-column:span 2}
+/* centre a last row that is one or two cards long */
+@media (min-width:1100px){
+  .card:nth-child(3n+1):nth-last-child(2){grid-column:2/span 2}
+  .card:nth-child(3n+1):last-child{grid-column:3/span 2}
+}
 .card{transition:opacity .55s,transform .65s cubic-bezier(.2,.8,.2,1)}
 .js .card:not(.on){opacity:0;transform:translateY(38px)}
 .card a{display:block;transform:rotate(var(--r));transition:transform .35s cubic-bezier(.2,.8,.2,1)}
@@ -139,7 +145,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 footer a:hover{color:var(--ink)}
 
 @media (max-width:1099px){
-  .cards{grid-template-columns:repeat(2,1fr)}
+  .cards{grid-template-columns:repeat(4,1fr)}
   .links{gap:22px}
 }
 @media (max-width:700px){
@@ -158,6 +164,7 @@ footer a:hover{color:var(--ink)}
   .num{justify-self:start;margin-left:26px}
   .step p{max-width:290px}
   .cards{grid-template-columns:1fr;gap:78px;margin-top:100px}
+  .card{grid-column:auto}
   .path{margin-top:104px;gap:44px}
   .job{grid-template-columns:1fr;padding-left:40px}
   .wins li{grid-template-columns:1fr}

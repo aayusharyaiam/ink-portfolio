@@ -25,7 +25,7 @@ for (const [name, width, height] of [["desktop", 1440, 900], ["tablet", 1024, 76
         expect(at, `pen height at scroll ${y}`).toBeGreaterThan(0.295); expect(at, `pen height at scroll ${y}`).toBeLessThan(0.855);
       }
       await expect.poll(() => page.evaluate(() => window.__ink!.pieces.every((o) => o.p === 1))).toBe(true);
-      await expect(page.locator(".card.on")).toHaveCount(10);
+      await expect(page.locator(".card.on")).toHaveCount(8);
       await expect(page.locator(".job.on")).toHaveCount(5);
       await expect(page.locator(".seal.on")).toHaveCount(1);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

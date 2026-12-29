@@ -22,7 +22,7 @@ export const ME = {
   headline: "I make websites you want to *touch*.",
   subline: "Full stack developer building interactive, scalable web experiences, crafted with motion and precision.",
   about:
-    "I'm a full stack developer from Patna, India, studying ECE at BIT Mesra's Patna campus. I build websites for festivals, conferences and student communities, and I'm working on Eventrr, a ticketing platform for college events. When an AI agent keeps me waiting, Nudgepet, the open-source desktop pet I made, lets me know.",
+    "I'm a full stack developer from Patna, India, studying ECE at BIT Mesra's Patna campus. I build websites for festivals, conferences and student communities. When an AI agent keeps me waiting, Nudgepet, the open-source desktop pet I made, lets me know.",
   email: "connect@aayusharya.tech",
 };
 
@@ -65,13 +65,11 @@ export const WORK: Project[] = [
   { id: "technika-27", name: "Technika '27", link: "https://technika.bitmesra.ac.in/", line: "BIT Patna's festival, 15–17 January 2027, with a scroll-driven castle and 3D common rooms.", image: "/work/technika-27.webp" },
   { id: "ivdc-27", name: "IVDC '27", link: "https://ivdc-27.vercel.app/", line: "A conference platform for BIT Mesra's research tracks, speakers and submissions.", image: "/work/ivdc-27.webp" },
   { id: "elyssia", name: "Elyssia 3.0", link: "https://www.elyssia.in/", line: "A cinematic festival site for AIIMS Kalyani.", image: "/work/elyssia.webp" },
-  { id: "eventrr", name: "Eventrr", link: "https://projectx-portfolio.vercel.app/", line: "Studio site for our festival work and college ticketing platform.", image: "/work/eventrr.webp" },
   { id: "nudgepet", name: "Nudgepet", link: "https://aayusharyaiam.github.io/Nudgepet/", line: "An open-source desktop pet that tells you when your AI agent is waiting.", image: "/work/nudgepet.webp" },
   { id: "technika-26", name: "Technika '26", link: "https://technikna-2-k25.vercel.app/", line: "The official site for BIT Mesra's annual tech fest.", image: "/work/technika-26.webp" },
   { id: "prakrida-26", name: "Prakrida '26", link: "https://prakrida.in/", line: "The official site for BIT Mesra's sports festival.", image: "/work/prakrida-26.webp" },
   { id: "ieee-bitp", name: "IEEE BITP", link: "https://www.ieeebitp.in/", line: "Home of the IEEE student branch at BIT Patna.", image: "/work/ieee-bitp.webp" },
   { id: "impact-25", name: "IMPACT", link: "https://impact.bitmesra.ac.in/", line: "A web portal for an international conference at BIT Mesra.", image: "/work/impact-25.webp" },
-  { id: "safetourist", name: "SafeTourist", link: "https://commit-chaos-frontend.vercel.app/", line: "A tourist safety system. Second place in a 24-hour hackathon.", image: "/work/safetourist.webp" },
 ];
 
 export const EXPERIENCE = [
@@ -85,7 +83,7 @@ export const EXPERIENCE = [
 export const WINS = [
   { place: "1st place", event: "Algo Apex, solo" },
   { place: "1st runner-up", event: "BIT Mesra Cybersecurity Hackathon, with Sentinel" },
-  { place: "2nd place", event: "DevConquest, with SafeTourist" },
+  { place: "2nd place", event: "DevConquest, at Technika '26" },
   { place: "2nd place", event: "Xordium, with VerifyAI" },
   { place: "National finalist", event: "AtomQuest 1.0 by Atomberg" },
 ];
