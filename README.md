@@ -25,7 +25,7 @@ The Experience section also links to the resume PDF at `public/Aayush-Arya-Resum
 
 ## Site metadata and icons
 
-The site defines its title, description, canonical URL, social metadata, and structured data in `app/layout.tsx`, `lib/site.ts`, and `components/JsonLd.tsx`. `SITE_URL` in `lib/site.ts` holds the portfolio address (`https://aayush-ink-portfolio.vercel.app`), which the sitemap and robots file also use. `MAIN_SITE` holds Aayush Arya’s main website address (`https://aayusharya.tech`) for the person identity in structured data.
+The site defines its title, description, canonical URL, social metadata, and structured data in `app/layout.tsx`, `lib/site.ts`, and `components/JsonLd.tsx`. `SITE_URL` in `lib/site.ts` holds the public address (`https://aayusharya.tech`), which the sitemap, robots file and structured data also use. The Vercel configuration redirects requests from `aayush-ink-portfolio.vercel.app` to that public address.
 
 Static manifest, sitemap, and robots metadata come from `app/manifest.ts`, `app/sitemap.ts`, and `app/robots.ts`. Icons include the app icon, favicon, and install icons in `app/` and `public/`. The Open Graph image is in `app/opengraph-image.jpg`.
 
@@ -41,6 +41,6 @@ Static manifest, sitemap, and robots metadata come from `app/manifest.ts`, `app/
 - `lib/ink/engine.ts`: ink colour, pen, intro, dipping, doodles, frame loop and route re-planning when page height changes
 - `lib/ink/route.ts`: measures the page and plans what the pen draws on scroll
 - `lib/ink/word.ts`: the handwritten “portfolio” wordmark
-- `lib/site.ts`: shared site name, description, portfolio URL, and main website URL
+- `lib/site.ts`: shared site name, description and public URL
 
 To use a photo pen, replace `FountainPen` and update `PEN` in `lib/ink/engine.ts`. Visitors with reduced motion get the finished page without the animated pen.

@@ -1,7 +1,7 @@
-import { LINKS, ME, WORK } from "@/data/portfolio";
-import { MAIN_SITE, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
+import { LINKS, LINKS_OUT, ME, WORK } from "@/data/portfolio";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 
-const person = `${MAIN_SITE}/#person`;
+const person = `${SITE_URL}/#person`;
 const graph = {
   "@context": "https://schema.org",
   "@graph": [
@@ -10,11 +10,11 @@ const graph = {
       mainEntity: { "@id": person },
     },
     {
-      "@type": "Person", "@id": person, name: SITE_NAME, jobTitle: "Full Stack Developer", url: MAIN_SITE, email: `mailto:${ME.email}`,
+      "@type": "Person", "@id": person, name: SITE_NAME, jobTitle: "Full Stack Developer", url: SITE_URL, email: `mailto:${ME.email}`,
       address: { "@type": "PostalAddress", addressLocality: "Patna", addressRegion: "Bihar", addressCountry: "IN" },
       affiliation: { "@type": "CollegeOrUniversity", name: "Birla Institute of Technology, Mesra" },
       knowsAbout: ["React", "Next.js", "TypeScript", "Node.js", "GSAP", "Web development"],
-      sameAs: [...LINKS.map((l) => l.href).filter((h) => h.startsWith("http")), MAIN_SITE],
+      sameAs: [...LINKS.map((l) => l.href).filter((h) => h.startsWith("http")), LINKS_OUT.caseStudies],
     },
     {
       "@type": "ItemList", name: "Selected work",
